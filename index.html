@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GajiHening — Private Payroll on AnomaPay</title>
+<meta name="description" content="GajiHening: private payroll and bounty payouts for Indonesian freelancers on BNB Chain, powered by AnomaPay shielded transfers." />
+<meta property="og:title" content="GajiHening — Private Payroll on AnomaPay" />
+<meta property="og:description" content="Pay freelancers without publishing every salary. Batch payouts, Pay Address validation, and a public-vs-shielded preview." />
+<meta property="og:type" content="website" />
+<link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+<header>
+  <div>
+    <h1>GajiHening</h1>
+    <p data-i18n="tagline">Private payroll &amp; bounty payouts on BNB Chain, powered by AnomaPay shielded transfers.</p>
+  </div>
+  <button id="langToggle" type="button">Bahasa Indonesia</button>
+</header>
+
+<main>
+  <section class="card">
+    <h2 data-i18n="vizTitle">How the shielded flow works</h2>
+    <canvas id="scene" width="960" height="300"></canvas>
+    <div class="flow-labels">
+      <span>1. Deposit (mint)</span><span>2. Shielded pool</span>
+      <span>3. Private transfer</span><span>4. Withdraw (burn)</span>
+    </div>
+    <div class="compare">
+      <div class="bad"><h3 data-i18n="publicSees">Public ERC-20 transfer reveals</h3>
+        <ul><li>Sender wallet</li><li>Receiver wallet</li><li>Exact amount</li><li>Full history, forever</li></ul></div>
+      <div class="good"><h3 data-i18n="shieldedSees">AnomaPay shielded transfer reveals</h3>
+        <ul><li>A proof that value moved</li><li>No amounts</li><li>No counterparties</li><li>Balances stay confidential</li></ul></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="myAddress">My Pay Address (receive privately)</h2>
+    <p data-i18n="myAddressHelp">Generate a local AnomaPay keyring in your browser. Keys never leave this tab.</p>
+    <button id="genAddress" type="button" data-i18n="gen">Generate Pay Address</button>
+    <button id="copyAddress" type="button" class="ghost" data-i18n="copy" disabled>Copy</button>
+    <code id="myPayAddress" class="addr">—</code>
+    <p id="sdkStatus" class="muted"></p>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="batch">Payout batch</h2>
+    <form id="addRow">
+      <input name="name" required placeholder="Recipient name / alias" />
+      <input name="payAddress" required placeholder="AnomaPay Pay Address" />
+      <input name="amount" required type="number" min="0" step="any" placeholder="Amount (USDT)" />
+      <input name="note" placeholder="Note (optional)" />
+      <button type="submit" data-i18n="add">Add recipient</button>
+    </form>
+    <label class="muted">CSV import (name,payAddress,amount,note)
+      <input id="csvFile" type="file" accept=".csv,text/csv" /></label>
+    <button id="sampleCsv" type="button" class="ghost" data-i18n="sample">Download sample CSV</button>
+    <button id="clearRows" type="button" class="ghost" data-i18n="clear">Clear batch</button>
+    <div class="table-wrap">
+    <table><thead><tr><th>Name</th><th>Pay Address</th><th>Amount</th><th>Note</th><th>Status</th><th></th></tr></thead>
+    <tbody id="rows"></tbody></table>
+    </div>
+    <p class="muted" id="emptyState" data-i18n="empty" hidden>No recipients yet — add one above or import a CSV.</p>
+    <p><strong data-i18n="total">Total</strong>: <span id="total">0</span> USDT ·
+       <span id="count">0</span> <span data-i18n="recipients">recipients</span></p>
+    <label><span data-i18n="cadence">Cadence</span>
+      <select id="cadence"><option value="once">Once</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></label>
+    <p class="muted" id="nextRuns"></p>
+    <button id="exportManifest" type="button" data-i18n="export">Export payout manifest (JSON)</button>
+    <p class="muted" data-i18n="backendNote">Sending requires Anoma Pay backend/indexer credentials from Heliax; this demo plans and validates payouts locally and never moves mainnet funds.</p>
+  </section>
+</main>
+<footer>punkhood10000 · bounty hunter · BNB Privacy Hackathon — AnomaPay track</footer>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
